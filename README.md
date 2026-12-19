@@ -49,3 +49,7 @@ Files with a full band can sound busy, because the converter takes the highest a
 MIDI (`.mid`, `.midi`, `.rmi`). Audio files (mp3, wav) don't hold notes, so they don't work directly. You can turn audio into MIDI first with an audio-to-MIDI tool, which works best on simple recordings like a single piano.
 
 Only use music you have the right to use and share.
+
+## License
+
+GNU GPLv3, see [LICENSE](LICENSE).

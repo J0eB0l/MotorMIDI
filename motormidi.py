@@ -1,3 +1,8 @@
+# MotorMIDI
+#
+# Copyright (C) 2026 J0eB0l
+#
+# This file may be distributed under the terms of the GNU GPLv3 license.
 """
 MotorMIDI: a window for midi2gcode. Pick a MIDI file, set up your printer, preview the sound,
 and save G-code that plays the song on the printer's X and Y motors.

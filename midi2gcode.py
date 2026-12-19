@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# MotorMIDI
+#
+# Copyright (C) 2026 J0eB0l
+#
+# This file may be distributed under the terms of the GNU GPLv3 license.
 """
 midi2gcode: turn a MIDI file into G-code that plays it on a 3D printer's X and Y motors.
 
