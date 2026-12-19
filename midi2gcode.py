@@ -15,9 +15,10 @@ Needs only Python 3, no extra packages.
 Common options:
   --kinematics corexy|cartesian   corexy (default): voices on the A and B belt motors.
                                   cartesian (bed slingers, i3 style): voices on the X and Y motors.
-  --spm N          full steps per mm on X and Y (default 5). Work it out as
-                   (360 / step angle) / rotation_distance: 1.8 degree motors with 40 mm rotation
-                   distance give 5, 0.9 degree motors give 10.
+  --motor 1.8|0.9  step angle of the X/Y motors (default 1.8). Most printers use 1.8 degree
+                   motors; many CoreXY kits offer 0.9 degree ones. This sets the pitch.
+  --rotation-distance N   rotation_distance of X/Y in your printer config (default 40)
+  --spm N          full steps per mm on X and Y, instead of --motor and --rotation-distance
   --center X Y     bed point to play around (default 125 125)
   --size W D       size of the box the toolhead may use (default 100 100). Keep it inside your bed.
   --z Z            height to play at (default 20)
@@ -363,7 +364,9 @@ def build_parser():
     ap.add_argument("-o", "--out")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--kinematics", choices=("corexy", "cartesian"), default="corexy")
-    ap.add_argument("--spm", type=float, default=5.0)
+    ap.add_argument("--motor", type=float, choices=(1.8, 0.9), default=1.8)
+    ap.add_argument("--rotation-distance", type=float, default=40.0)
+    ap.add_argument("--spm", type=float)
     ap.add_argument("--center", type=float, nargs=2, default=(125.0, 125.0))
     ap.add_argument("--size", type=float, nargs=2, default=(100.0, 100.0))
     ap.add_argument("--z", type=float, default=20.0)
@@ -383,6 +386,8 @@ def build_parser():
 
 def prepare(args):
     """Read the MIDI file and return (pieces, transpose, notes folded) ready to play."""
+    if not args.spm:
+        args.spm = (360.0 / args.motor) / args.rotation_distance
     notes = collect_notes(args.midi, args)
     pieces = two_voices(notes, bool(parse_list(args.melody_tracks)))
     t0 = pieces[0][0]

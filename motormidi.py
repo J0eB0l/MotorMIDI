@@ -75,9 +75,12 @@ class App(tk.Tk):
         ttk.Label(f, text="Kinematics").grid(row=0, column=0, sticky="w", **pad)
         ttk.Combobox(f, textvariable=self._var("kinematics"), values=("corexy", "cartesian"),
                      state="readonly", width=10).grid(row=0, column=1, sticky="w", **pad)
-        ttk.Label(f, text="Motor step angle").grid(row=0, column=2, sticky="w", **pad)
-        ttk.Combobox(f, textvariable=self._var("step_angle"), values=("1.8", "0.9"),
-                     width=6).grid(row=0, column=3, sticky="w", **pad)
+        ttk.Label(f, text="Motors").grid(row=0, column=2, sticky="w", **pad)
+        motors = ttk.Frame(f)
+        motors.grid(row=0, column=3, sticky="w", **pad)
+        angle = self._var("step_angle")
+        ttk.Radiobutton(motors, text="1.8\u00b0", value="1.8", variable=angle).pack(side="left")
+        ttk.Radiobutton(motors, text="0.9\u00b0", value="0.9", variable=angle).pack(side="left", padx=6)
         ttk.Label(f, text="rotation_distance").grid(row=0, column=4, sticky="w", **pad)
         ttk.Entry(f, textvariable=self._var("rotation_distance"), width=6).grid(
             row=0, column=5, sticky="w", **pad)
